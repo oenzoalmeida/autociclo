@@ -5,7 +5,7 @@ import { NextRequest } from 'next/server';
  * Testes unitários do proxy (ex-middleware) de autenticação/sessão.
  *
  * O cliente Supabase é totalmente mockado via vi.mock('@supabase/ssr'),
- * então nenhum Supabase real é necessário — seguindo o padrão do ci.yml.
+ * então nenhum Supabase real é necessário, seguindo o padrão do ci.yml.
  */
 
 const getUserMock = vi.fn();
@@ -41,7 +41,7 @@ beforeEach(() => {
   rpcMock.mockResolvedValue({ data: false });
 });
 
-describe('proxy / updateSession — rotas protegidas', () => {
+describe('proxy / updateSession: rotas protegidas', () => {
   it('redireciona usuário não autenticado para /login preservando o destino', async () => {
     getUserMock.mockResolvedValue({ data: { user: null } });
 
@@ -83,7 +83,7 @@ describe('proxy / updateSession — rotas protegidas', () => {
   });
 });
 
-describe('proxy / updateSession — rotas públicas', () => {
+describe('proxy / updateSession: rotas públicas', () => {
   it.each(['/', '/login', '/cadastro', '/recuperar-senha', '/termos', '/privacidade'])(
     'não redireciona usuário anônimo em %s',
     async (path) => {
@@ -98,7 +98,7 @@ describe('proxy / updateSession — rotas públicas', () => {
   });
 });
 
-describe('proxy / updateSession — usuário autenticado em rotas de auth', () => {
+describe('proxy / updateSession: usuário autenticado em rotas de auth', () => {
   it.each(['/login', '/cadastro', '/recuperar-senha'])(
     'redireciona usuário autenticado de %s para /home',
     async (path) => {
@@ -112,7 +112,7 @@ describe('proxy / updateSession — usuário autenticado em rotas de auth', () =
   );
 });
 
-describe('proxy / updateSession — export e matcher', () => {
+describe('proxy / updateSession: export e matcher', () => {
   it('proxy() delega para updateSession()', async () => {
     const viaProxy = await proxy(request('/historico'));
     const viaUpdate = await updateSession(request('/historico'));

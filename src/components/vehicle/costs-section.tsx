@@ -84,7 +84,7 @@ export function CostsSection({
               ⚠️ {unlinked.count === 1 ? '1 manutenção' : `${unlinked.count} manutenções`} sem vínculo confirmado com um
               gasto ({formatCurrency(unlinked.total)}) {unlinked.count === 1 ? 'não entra' : 'não entram'} no total acima,
               para não correr o risco de somar em dobro. Podem já estar representadas nos gastos; o app não altera
-              esses registros automaticamente — confirmar ou vincular exigiria uma revisão sua.
+              esses registros automaticamente; confirmar ou vincular exigiria uma revisão sua.
             </div>
           )}
 

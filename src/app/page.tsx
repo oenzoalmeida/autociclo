@@ -45,8 +45,8 @@ const FAQ = [
     a: 'É o prontuário digital do seu carro: manutenções, revisões, quilometragem, gastos, documentos e alertas organizados em um só lugar, com histórico completo do veículo.',
   },
   {
-    q: 'O AutoCiclo é gratuito?',
-    a: 'Sim. Você pode criar sua conta e cadastrar seus veículos gratuitamente.',
+    q: 'O AutoCiclo cobra algo?',
+    a: 'Não. Você pode criar sua conta e cadastrar seus veículos sem cobrança.',
   },
   {
     q: 'Preciso entender de mecânica para usar?',
@@ -237,7 +237,7 @@ export default function LandingPage() {
           </p>
           <div className="mt-8">
             <Link href="/cadastro" className="btn-primary btn-lg">
-              Começar gratuitamente
+              Começar agora
             </Link>
           </div>
         </div>

@@ -76,7 +76,7 @@ const porKm = (currentMileage: number) =>
 const porTempo = (lastDoneDate: string) =>
   computeItem(item({ last_done_date: lastDoneDate, interval_months: 6 }), 0);
 
-describe('computeItem — sem dados suficientes', () => {
+describe('computeItem: sem dados suficientes', () => {
   it('retorna sem_info quando não há nenhum registro', () => {
     const c = computeItem(item(), 50000);
     expect(c.status).toBe('sem_info');
@@ -93,7 +93,7 @@ describe('computeItem — sem dados suficientes', () => {
   });
 });
 
-describe('computeItem — previsão por quilometragem', () => {
+describe('computeItem: previsão por quilometragem', () => {
   it('em_dia quando ainda falta mais de 10% do intervalo', () => {
     const c = porKm(45000);
     expect(c.status).toBe('em_dia');
@@ -136,7 +136,7 @@ describe('computeItem — previsão por quilometragem', () => {
   });
 });
 
-describe('computeItem — previsão por tempo', () => {
+describe('computeItem: previsão por tempo', () => {
   beforeEach(congelarRelogio);
   afterEach(() => {
     vi.restoreAllMocks();
@@ -192,7 +192,7 @@ describe('computeItem — previsão por tempo', () => {
   });
 });
 
-describe('computeItem — combinação de km e tempo', () => {
+describe('computeItem: combinação de km e tempo', () => {
   beforeEach(congelarRelogio);
   afterEach(() => {
     vi.restoreAllMocks();
@@ -231,7 +231,7 @@ describe('computeItem — combinação de km e tempo', () => {
   });
 });
 
-describe('computeItem — urgência e origem', () => {
+describe('computeItem: urgência e origem', () => {
   it('ordena atrasado antes de atencao, e atencao antes de em_dia', () => {
     const urgencias = [porKm(51000), porKm(49500), porKm(45000)].map((c) => c.urgency);
     expect(urgencias[0]).toBeLessThan(urgencias[1]);

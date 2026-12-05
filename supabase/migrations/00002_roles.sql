@@ -1,5 +1,5 @@
 -- ============================================================================
--- AutoCiclo — Papéis de acesso (cliente / admin)
+-- AutoCiclo: Papéis de acesso (cliente / admin)
 -- Cria tabela de papéis, função is_admin() e autorização admin nas policies.
 -- ============================================================================
 

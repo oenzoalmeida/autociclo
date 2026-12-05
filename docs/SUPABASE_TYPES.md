@@ -15,7 +15,7 @@ o `database.types.ts` atual:
 | `@supabase/ssr` | `@supabase/supabase-js` | `npm run typecheck` |
 | --- | --- | --- |
 | `0.5.2` (atual) | `2.45.4` (atual) | 0 erros |
-| `0.12.7` (latest) | `2.117.2` (latest) | **153 erros** (`TS2339`/`TS2345` — propriedades/argumentos tipados como `never`) |
+| `0.12.7` (latest) | `2.117.2` (latest) | **153 erros** (`TS2339`/`TS2345`, propriedades/argumentos tipados como `never`) |
 
 Os erros se espalham por `src/app/**` (ex.: `Property 'role' does not exist on
 type 'never'`, `Argument of type '{ status: string; }' is not assignable to
@@ -28,14 +28,14 @@ hand-written não tem a estrutura completa esperada pelas versões novas.
 não-major (`supabase-js 2.117.2`). Mas atualizar **somente** o
 `@supabase/supabase-js` para `2.117.2`, mantendo o `@supabase/ssr 0.5.2`,
 também quebra o typecheck: **163 erros `never`**. Ou seja, nem o bump de
-segurança é aplicável antes da regeneração dos types — ela é o pré-requisito
+segurança é aplicável antes da regeneração dos types: ela é o pré-requisito
 de qualquer atualização desses pacotes.
 
 Para completar, o `npm audit` reporta ainda 1 **moderate** + 1 **high**
 (cadeia `postcss` via `next`): o fix exige `next 16.3.7` (**major**) e ficou
-fora do escopo — depende de decisão do dono sobre migrar para Next 16.
+fora do escopo: depende de decisão do dono sobre migrar para Next 16.
 
-Além disso, os pins têm que subir **juntos** — peer dependency do
+Além disso, os pins têm que subir **juntos**, peer dependency do
 `@supabase/ssr`:
 
 | `@supabase/ssr` | exige `@supabase/supabase-js` |
@@ -114,7 +114,7 @@ Além disso, os pins têm que subir **juntos** — peer dependency do
 
 - O arquivo regenerado é bem maior que o atual (inclui `Relationships` por
   tabela e `__InternalSupabase`); isso é esperado e é justamente o que resolve
-  os `never`. Não edite à mão — trate como artefato gerado.
+  os `never`. Não edite à mão; trate como artefato gerado.
 - Se o passo 6 acusar erros residuais, confira se alguma query usa colunas que
   não existem mais no banco remoto (drift entre código e projeto Supabase).
 - Manter os dois pacotes sempre na mesma atualização: a peer dependency do

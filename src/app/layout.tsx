@@ -11,7 +11,7 @@ const sans = Plus_Jakarta_Sans({
 });
 
 const siteUrl = 'https://autociclo.vercel.app';
-const siteTitle = 'AutoCiclo — Seu carro em dia, sempre.';
+const siteTitle = 'AutoCiclo | Seu carro em dia, sempre.';
 const siteDescription =
   'AutoCiclo é o prontuário digital do seu carro. Manutenções, revisões, gastos, documentos e todo o histórico do seu veículo em um só lugar.';
 
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         url: '/og-image.png?v=ae41b6038845',
         width: 1200,
         height: 630,
-        alt: 'AutoCiclo — o prontuário digital do seu carro',
+        alt: 'AutoCiclo: o prontuário digital do seu carro',
       },
     ],
   },
