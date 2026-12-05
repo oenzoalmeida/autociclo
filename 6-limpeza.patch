@@ -1,0 +1,643 @@
+diff --git a/.env.example b/.env.example
+index caabb19..cb24c23 100644
+--- a/.env.example
++++ b/.env.example
+@@ -1,6 +1,6 @@
+-# AutoCiclo — variáveis de ambiente
++# AutoCiclo: variáveis de ambiente
+ # Copie este arquivo para `.env.local` e preencha com os dados do seu projeto Supabase.
+-# NÃO coloque a service role key (SUPABASE_SERVICE_ROLE_KEY) aqui — ela nunca vai ao frontend.
++# NÃO coloque a service role key (SUPABASE_SERVICE_ROLE_KEY) aqui, ela nunca vai ao frontend.
+ 
+ NEXT_PUBLIC_SUPABASE_URL=
+ NEXT_PUBLIC_SUPABASE_ANON_KEY=
+diff --git a/AGENTS.md b/AGENTS.md
+deleted file mode 100644
+index 6fc66b3..0000000
+--- a/AGENTS.md
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# Orientações de escrita e comunicação
+-
+-Estas regras complementam as instruções técnicas e de segurança do projeto. Não autorizam alterações funcionais, acesso a dados sensíveis ou publicação em produção.
+-
+-- Escreva de forma natural, direta e adequada ao público. Preserve o idioma de cada conteúdo e use termos técnicos quando necessários.
+-- Não use travessões como pontuação autoral. Preserve sintaxe, nomes oficiais, citações, licenças, símbolos funcionais e identificadores.
+-- Evite contrastes artificiais, clichês, elogios vazios, enumerações retóricas, introduções genéricas, conclusões repetitivas e estrangeirismos dispensáveis. Use títulos, listas e recursos visuais somente quando úteis.
+-- Confirme funcionalidades, dependências, tecnologias, limitações, métricas e estágio do projeto antes de descrevê-los. Diferencie implementação, planejamento e resultados comprovados. Não invente informações.
+-- Preserve conteúdo correto, precisão técnica, instruções de execução, contratos, variáveis, endpoints, chaves de tradução e registros históricos. Não reescreva apenas para padronizar.
+-- Verifique consistência entre README, documentação, interfaces, notificações, metadados, GitHub e plataformas autorizadas. Registre divergências não verificáveis.
+-- Antes de alterar, confira a branch, mudanças existentes e regras de proteção. Use revisão isolada, respeite controles de segurança e não publique nem exponha credenciais sem autorização.
+-- Antes de entregar, revise ortografia, pontuação, clareza, Markdown, links e textos cortados. Execute testes, lint, builds e validação visual pertinentes; preserve cópias sincronizadas e informe exatamente o que foi validado ou ficou pendente.
+diff --git a/README.md b/README.md
+index e7d2ca1..9420092 100644
+--- a/README.md
++++ b/README.md
+@@ -8,7 +8,7 @@ Aplicação web responsiva e instalável (PWA), desenvolvida com Next.js e TypeS
+ 
+ **Aplicação:** https://autociclo.vercel.app
+ 
+-> Projeto de portfólio hospedado em planos gratuitos (Vercel/Supabase): o primeiro acesso pode ser mais lento e os dados podem ser removidos a qualquer momento. O painel administrativo é de uso interno do autor. Cadastros pela página pública são criados como Cliente.
++> Projeto de portfólio hospedado em infraestrutura de recursos limitados (Vercel/Supabase): o primeiro acesso pode ser mais lento e os dados podem ser removidos a qualquer momento. O painel administrativo é de uso interno do autor. Cadastros pela página pública são criados como Cliente.
+ 
+ ## Capturas de tela
+ 
+@@ -154,7 +154,7 @@ MVP funcional em produção em https://autociclo.vercel.app, com deploy automát
+ 
+ ## Limitações conhecidas
+ 
+-Planos gratuitos (Vercel/Supabase): primeiro acesso mais lento e limites do plano.
++Recursos limitados (Vercel/Supabase): primeiro acesso mais lento e limites do plano.
+ 
+ PWA sem modo offline: os dados exigem conexão.
+ 
+diff --git a/docs/ADMIN_STANDARD_V1.md b/docs/ADMIN_STANDARD_V1.md
+deleted file mode 100644
+index b91ed9f..0000000
+--- a/docs/ADMIN_STANDARD_V1.md
++++ /dev/null
+@@ -1,30 +0,0 @@
+-# Padrão administrativo v1.0 — autociclo
+-
+-> Plano de homologação. A existência de código não comprova contas provisionadas nem funcionamento em produção.
+-
+-## Inventário técnico inicial
+-- `src/components/admin/admin-guard.tsx`
+-- `src/middleware.ts`
+-- `supabase/migrations/00002_roles.sql`
+-
+-## Foco específico
+-Verificar RPC is_admin, RLS, acesso a usuários/veículos e homologação autenticada.
+-
+-## Requisitos comuns
+-- [ ] Confirmar se painel é necessário e documentar sua URL/rota.
+-- [ ] Identificar mecanismo de criação/recuperação de administrador sem registrar senhas, tokens ou dados pessoais.
+-- [ ] Validar login, logout, expiração, troca de senha e acesso negado.
+-- [ ] Verificar autorização de cada operação no backend ou nas políticas do banco; esconder botões não basta.
+-- [ ] Testar menus, voltar, fechar, filtros, paginação, formulários, estados vazios e mensagens de erro onde aplicável.
+-- [ ] Testar desktop e celular, foco de teclado e contraste.
+-- [ ] Preservar fluxos existentes e identidade visual; evitar novos módulos sem necessidade.
+-- [ ] Executar testes automatizados existentes e acrescentar regressão para falhas comprovadas.
+-- [ ] Registrar evidências da homologação em ambiente autorizado.
+-
+-## Regras de execução
+-1. Não executar bootstrap de administrador ou reset de senha em produção sem autorização e plano de recuperação.
+-2. Corrigir somente lacunas demonstradas por evidência e registrar testes no PR.
+-3. Não fazer merge, migration ou deploy antes de homologação e aprovação.
+-
+-## Estado
+-Inventário estático realizado; homologação operacional e credenciais reais **não verificadas**.
+diff --git a/docs/SUPABASE_TYPES.md b/docs/SUPABASE_TYPES.md
+index eb0041f..3533512 100644
+--- a/docs/SUPABASE_TYPES.md
++++ b/docs/SUPABASE_TYPES.md
+@@ -15,7 +15,7 @@ o `database.types.ts` atual:
+ | `@supabase/ssr` | `@supabase/supabase-js` | `npm run typecheck` |
+ | --- | --- | --- |
+ | `0.5.2` (atual) | `2.45.4` (atual) | 0 erros |
+-| `0.12.7` (latest) | `2.117.2` (latest) | **153 erros** (`TS2339`/`TS2345` — propriedades/argumentos tipados como `never`) |
++| `0.12.7` (latest) | `2.117.2` (latest) | **153 erros** (`TS2339`/`TS2345`, propriedades/argumentos tipados como `never`) |
+ 
+ Os erros se espalham por `src/app/**` (ex.: `Property 'role' does not exist on
+ type 'never'`, `Argument of type '{ status: string; }' is not assignable to
+@@ -28,14 +28,14 @@ hand-written não tem a estrutura completa esperada pelas versões novas.
+ não-major (`supabase-js 2.117.2`). Mas atualizar **somente** o
+ `@supabase/supabase-js` para `2.117.2`, mantendo o `@supabase/ssr 0.5.2`,
+ também quebra o typecheck: **163 erros `never`**. Ou seja, nem o bump de
+-segurança é aplicável antes da regeneração dos types — ela é o pré-requisito
++segurança é aplicável antes da regeneração dos types: ela é o pré-requisito
+ de qualquer atualização desses pacotes.
+ 
+ Para completar, o `npm audit` reporta ainda 1 **moderate** + 1 **high**
+ (cadeia `postcss` via `next`): o fix exige `next 16.3.7` (**major**) e ficou
+-fora do escopo — depende de decisão do dono sobre migrar para Next 16.
++fora do escopo: depende de decisão do dono sobre migrar para Next 16.
+ 
+-Além disso, os pins têm que subir **juntos** — peer dependency do
++Além disso, os pins têm que subir **juntos**, peer dependency do
+ `@supabase/ssr`:
+ 
+ | `@supabase/ssr` | exige `@supabase/supabase-js` |
+@@ -114,7 +114,7 @@ Além disso, os pins têm que subir **juntos** — peer dependency do
+ 
+ - O arquivo regenerado é bem maior que o atual (inclui `Relationships` por
+   tabela e `__InternalSupabase`); isso é esperado e é justamente o que resolve
+-  os `never`. Não edite à mão — trate como artefato gerado.
++  os `never`. Não edite à mão; trate como artefato gerado.
+ - Se o passo 6 acusar erros residuais, confira se alguma query usa colunas que
+   não existem mais no banco remoto (drift entre código e projeto Supabase).
+ - Manter os dois pacotes sempre na mesma atualização: a peer dependency do
+diff --git a/scripts/verify_export_snapshot.py b/scripts/verify_export_snapshot.py
+index 5ef382e..50855a5 100644
+--- a/scripts/verify_export_snapshot.py
++++ b/scripts/verify_export_snapshot.py
+@@ -8,7 +8,7 @@ com stubs mínimos dos schemas auth/storage do Supabase e prova:
+    item filho DEPOIS (transações separadas). Nessa ordem, qualquer leitura de
+    snapshot único que contenha o filho contém necessariamente o pai (o pai
+    commitou antes); logo "filho sem pai" é um estado impossível em qualquer
+-   snapshot coerente — e é exatamente a violação que READ COMMITTED permite
++   snapshot coerente, e é exatamente a violação que READ COMMITTED permite
+    entre comandos distintos (cada comando tem seu snapshot). A função real em
+    UM comando SQL retornou 0 violações; a variante de controle com VÁRIOS
+    comandos exibiu a violação. O teste cobre inserções concorrentes no par
+@@ -202,7 +202,7 @@ def main():
+     t.start()
+     # Invariante verificado: todo item retornado tem o registro pai no mesmo
+     # resultado. Com o escritor commitando pai->filho, esse é o único estado
+-    # impossível num snapshot único — logo 0 violações é a prova, e as
++    # impossível num snapshot único, logo 0 violações é a prova, e as
+     # violações do controle provam que a janela multi-comando existe.
+     snap_viol = multi_viol = 0
+     rounds = 200
+diff --git a/src/app/(app)/admin/configuracoes/page.tsx b/src/app/(app)/admin/configuracoes/page.tsx
+index 5257eec..b04e2d3 100644
+--- a/src/app/(app)/admin/configuracoes/page.tsx
++++ b/src/app/(app)/admin/configuracoes/page.tsx
+@@ -47,7 +47,7 @@ function Configuracoes() {
+         <h2 className="mb-2 font-bold">Sobre</h2>
+         <p className="text-sm text-muted-foreground">
+           A administração do AutoCiclo é feita por este painel. Papéis, políticas de acesso e configurações de banco são
+-          gerenciados no Supabase. O papel de cada usuário é protegido por Row Level Security — um usuário comum não
++          gerenciados no Supabase. O papel de cada usuário é protegido por Row Level Security: um usuário comum não
+           consegue promover a própria conta.
+         </p>
+       </div>
+diff --git a/src/app/(app)/garagem/[id]/manutencoes/page.tsx b/src/app/(app)/garagem/[id]/manutencoes/page.tsx
+index 6a0a3eb..345c7dd 100644
+--- a/src/app/(app)/garagem/[id]/manutencoes/page.tsx
++++ b/src/app/(app)/garagem/[id]/manutencoes/page.tsx
+@@ -43,7 +43,7 @@ export default function ManutencoesPage() {
+       <Link href={`/garagem/${params.id}`} className="text-sm text-brand-600 dark:text-brand-400">← Voltar</Link>
+       <h1 className="text-2xl font-extrabold">Plano de manutenção</h1>
+       <p className="text-sm text-muted-foreground">
+-        {vehicle.brand} {vehicle.model} — acompanhe os prazos de cada cuidado preventivo.
++        {vehicle.brand} {vehicle.model}: acompanhe os prazos de cada cuidado preventivo.
+       </p>
+       <MaintenanceSection
+         vehicle={vehicle}
+diff --git a/src/app/(app)/gastos/page.tsx b/src/app/(app)/gastos/page.tsx
+index 386870e..c2052e8 100644
+--- a/src/app/(app)/gastos/page.tsx
++++ b/src/app/(app)/gastos/page.tsx
+@@ -102,7 +102,7 @@ export default function ExpensesPage() {
+               vínculo confirmado com um gasto ({formatCurrency(unlinked.total)}) {unlinked.count === 1 ? 'não entra' : 'não entram'}{' '}
+               no total acima, para não correr o risco de somar em dobro. {unlinked.count === 1 ? 'Ela pode' : 'Elas podem'} já
+               estar {unlinked.count === 1 ? 'representada' : 'representadas'} nos gastos; o app não altera esses
+-              registros automaticamente — confirmar ou vincular exigiria uma revisão sua, fora desta tela.
++              registros automaticamente; confirmar ou vincular exigiria uma revisão sua, fora desta tela.
+             </div>
+           )}
+ 
+diff --git a/src/app/(app)/historico/page.tsx b/src/app/(app)/historico/page.tsx
+index fb179ee..56d688c 100644
+--- a/src/app/(app)/historico/page.tsx
++++ b/src/app/(app)/historico/page.tsx
+@@ -103,7 +103,7 @@ export default function HistoryPage() {
+     <div className="space-y-4">
+       <h1 className="text-2xl font-extrabold">Histórico e busca</h1>
+       <p className="text-sm text-muted-foreground">
+-        Pesquise por serviço, oficina, ano, documento ou item — ex.: &quot;óleo&quot;, &quot;pastilha&quot;, &quot;Auto Center&quot;, &quot;2025&quot;.
++        Pesquise por serviço, oficina, ano, documento ou item, ex.: &quot;óleo&quot;, &quot;pastilha&quot;, &quot;Auto Center&quot;, &quot;2025&quot;.
+       </p>
+ 
+       <input
+diff --git a/src/app/(app)/manutencoes/page.tsx b/src/app/(app)/manutencoes/page.tsx
+index b0452d0..5e2c388 100644
+--- a/src/app/(app)/manutencoes/page.tsx
++++ b/src/app/(app)/manutencoes/page.tsx
+@@ -53,7 +53,7 @@ export default function ManutencoesPage() {
+         <p className="text-sm text-muted-foreground">Todos os itens de manutenção da sua garagem.</p>
+         <p className="mt-1 text-xs text-muted-foreground">
+           As previsões são estimativas calculadas a partir da quilometragem, das datas e do tipo de uso que você
+-          registra — não substituem o manual do veículo nem a avaliação de um profissional.
++          registra; não substituem o manual do veículo nem a avaliação de um profissional.
+         </p>
+       </div>
+ 
+diff --git a/src/app/(auth)/cadastro/layout.tsx b/src/app/(auth)/cadastro/layout.tsx
+index d099057..ff3eff2 100644
+--- a/src/app/(auth)/cadastro/layout.tsx
++++ b/src/app/(auth)/cadastro/layout.tsx
+@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
+ export const metadata: Metadata = {
+   title: 'Criar conta',
+   description:
+-    'Crie sua conta gratuita no AutoCiclo e organize manutenções, gastos, documentos e o histórico do seu veículo em um só lugar.',
++    'Crie sua conta no AutoCiclo e organize manutenções, gastos, documentos e o histórico do seu veículo em um só lugar.',
+ };
+ 
+ export default function CadastroLayout({ children }: { children: React.ReactNode }) {
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index 261c8bd..2c4f627 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -11,7 +11,7 @@ const sans = Plus_Jakarta_Sans({
+ });
+ 
+ const siteUrl = 'https://autociclo.vercel.app';
+-const siteTitle = 'AutoCiclo — Seu carro em dia, sempre.';
++const siteTitle = 'AutoCiclo | Seu carro em dia, sempre.';
+ const siteDescription =
+   'AutoCiclo é o prontuário digital do seu carro. Manutenções, revisões, gastos, documentos e todo o histórico do seu veículo em um só lugar.';
+ 
+@@ -49,7 +49,7 @@ export const metadata: Metadata = {
+         url: '/og-image.png?v=ae41b6038845',
+         width: 1200,
+         height: 630,
+-        alt: 'AutoCiclo — o prontuário digital do seu carro',
++        alt: 'AutoCiclo: o prontuário digital do seu carro',
+       },
+     ],
+   },
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index 080a54a..8dce603 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -45,8 +45,8 @@ const FAQ = [
+     a: 'É o prontuário digital do seu carro: manutenções, revisões, quilometragem, gastos, documentos e alertas organizados em um só lugar, com histórico completo do veículo.',
+   },
+   {
+-    q: 'O AutoCiclo é gratuito?',
+-    a: 'Sim. Você pode criar sua conta e cadastrar seus veículos gratuitamente.',
++    q: 'O AutoCiclo cobra algo?',
++    a: 'Não. Você pode criar sua conta e cadastrar seus veículos sem cobrança.',
+   },
+   {
+     q: 'Preciso entender de mecânica para usar?',
+@@ -237,7 +237,7 @@ export default function LandingPage() {
+           </p>
+           <div className="mt-8">
+             <Link href="/cadastro" className="btn-primary btn-lg">
+-              Começar gratuitamente
++              Começar agora
+             </Link>
+           </div>
+         </div>
+diff --git a/src/app/privacidade/page.tsx b/src/app/privacidade/page.tsx
+index afd1291..60f3c41 100644
+--- a/src/app/privacidade/page.tsx
++++ b/src/app/privacidade/page.tsx
+@@ -1,7 +1,7 @@
+ import { LogoHorizontal } from '@/components/brand/logo';
+ 
+ export const metadata = {
+-  title: 'Política de Privacidade — AutoCiclo',
++  title: 'Política de Privacidade | AutoCiclo',
+ };
+ 
+ export default function PrivacyPage() {
+@@ -18,7 +18,7 @@ export default function PrivacyPage() {
+           A <strong>AutoCiclo</strong> respeita sua privacidade. Esta Política descreve como
+           coletamos, usamos, armazenamos e protegemos os dados fornecidos ao usar nosso
+           serviço de prontuário digital de veículos, em conformidade com a Lei Geral de
+-          Proteção de Dados — LGPD (Lei nº 13.709/2018).
++          Proteção de Dados (LGPD, Lei nº 13.709/2018).
+         </p>
+ 
+         <h2 className="text-lg font-bold text-foreground">1. Dados tratados</h2>
+@@ -39,7 +39,7 @@ export default function PrivacyPage() {
+           Os dados são usados exclusivamente para fornecer o prontuário digital do seu
+           veículo, calcular estimativas de manutenção, gerar alertas internos e permitir a
+           exportação dos seus dados. A base legal é a <strong>execução de contrato</strong>
+-          {' '}(art. 7º, V, LGPD — criação e manutenção da conta). Nome, e-mail e senha são
++          {' '}(art. 7º, V, LGPD: criação e manutenção da conta). Nome, e-mail e senha são
+           obrigatórios para a conta; os demais dados são opcionais e fornecidos por sua
+           escolha.
+         </p>
+diff --git a/src/app/termos/page.tsx b/src/app/termos/page.tsx
+index b81367a..f0c1c5d 100644
+--- a/src/app/termos/page.tsx
++++ b/src/app/termos/page.tsx
+@@ -1,7 +1,7 @@
+ import { LogoHorizontal } from '@/components/brand/logo';
+ 
+ export const metadata = {
+-  title: 'Termos de Uso — AutoCiclo',
++  title: 'Termos de Uso | AutoCiclo',
+ };
+ 
+ export default function TermsPage() {
+@@ -47,7 +47,7 @@ export default function TermsPage() {
+         <p>
+           O AutoCiclo Score e os alertas de manutenção são <strong>estimativas</strong>{' '}
+           calculadas a partir dos registros inseridos por você e de intervalos de
+-          referência geral — não representam diagnóstico mecânico, laudo técnico,
++          referência geral; não representam diagnóstico mecânico, laudo técnico,
+           garantia ou recomendação de oficina, e <strong>não substituem as recomendações
+           do fabricante ou de um profissional qualificado</strong>. Decisões de
+           manutenção e reparo são de responsabilidade do proprietário.
+@@ -75,7 +75,7 @@ export default function TermsPage() {
+         </p>
+ 
+         <h2 className="text-lg font-bold text-foreground">8. Cobrança</h2>
+-        <p>O AutoCiclo é gratuito e não realiza qualquer cobrança.</p>
++        <p>O AutoCiclo não realiza qualquer cobrança.</p>
+ 
+         <h2 className="text-lg font-bold text-foreground">9. Propriedade intelectual</h2>
+         <p>
+diff --git a/src/components/vehicle/costs-section.tsx b/src/components/vehicle/costs-section.tsx
+index ab7b8b0..cfab933 100644
+--- a/src/components/vehicle/costs-section.tsx
++++ b/src/components/vehicle/costs-section.tsx
+@@ -84,7 +84,7 @@ export function CostsSection({
+               ⚠️ {unlinked.count === 1 ? '1 manutenção' : `${unlinked.count} manutenções`} sem vínculo confirmado com um
+               gasto ({formatCurrency(unlinked.total)}) {unlinked.count === 1 ? 'não entra' : 'não entram'} no total acima,
+               para não correr o risco de somar em dobro. Podem já estar representadas nos gastos; o app não altera
+-              esses registros automaticamente — confirmar ou vincular exigiria uma revisão sua.
++              esses registros automaticamente; confirmar ou vincular exigiria uma revisão sua.
+             </div>
+           )}
+ 
+diff --git a/src/components/vehicle/maintenance-section.tsx b/src/components/vehicle/maintenance-section.tsx
+index da8a1ce..10888c6 100644
+--- a/src/components/vehicle/maintenance-section.tsx
++++ b/src/components/vehicle/maintenance-section.tsx
+@@ -432,7 +432,7 @@ function ItemDetailModal({
+ 
+         {item.origin === 'referencia_geral' && (
+           <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700 dark:border-amber-800 dark:bg-amber-900/20 dark:text-amber-300">
+-            Referência geral — confirme no manual do veículo.
++            Referência geral: confirme no manual do veículo.
+           </p>
+         )}
+ 
+diff --git a/src/components/vehicle/score-ring.tsx b/src/components/vehicle/score-ring.tsx
+index 2421a64..778e44a 100644
+--- a/src/components/vehicle/score-ring.tsx
++++ b/src/components/vehicle/score-ring.tsx
+@@ -65,7 +65,7 @@ export function ScoreCard({ score }: { score: ReturnType<typeof computeScore> })
+       <ScoreRing score={score.score} tone={score.tone} />
+       <p className="text-sm text-muted-foreground">{msg}</p>
+       <p className="text-xs text-muted-foreground">
+-        Representa o acompanhamento das manutenções registradas — não é um diagnóstico mecânico.
++        Representa o acompanhamento das manutenções registradas; não é um diagnóstico mecânico.
+       </p>
+     </div>
+   );
+diff --git a/src/lib/data/register-maintenance.ts b/src/lib/data/register-maintenance.ts
+index c026055..2828a99 100644
+--- a/src/lib/data/register-maintenance.ts
++++ b/src/lib/data/register-maintenance.ts
+@@ -33,7 +33,7 @@ export interface RegisterMaintenanceResult {
+   shadowFailed?: boolean;
+ }
+ 
+-// Descrição determinística, idêntica à da função SQL — usada no caminho
++// Descrição determinística, idêntica à da função SQL, usada no caminho
+ // legado (schema antigo, sem a função), em que o app grava a sombra em uma
+ // segunda escrita, como sempre fez.
+ export function shadowDescription(note: string | null, workshop: string | null): string {
+@@ -94,7 +94,7 @@ export async function registerMaintenance(
+       mileage: input.mileage,
+     });
+     // Se a sombra falhar, o registro fica visível na seção de manutenções
+-    // sem vínculo (mesmo modo de falha que já existia) — não some, não dobra.
++    // sem vínculo (mesmo modo de falha que já existia): não some, não dobra.
+     // O chamador é avisado para orientar o usuário a não cadastrar de novo.
+     if (eErr) return { recordId: record.id, error: false, shadowFailed: true };
+   }
+diff --git a/src/lib/export-data.ts b/src/lib/export-data.ts
+index 0a8af86..5e2b5b0 100644
+--- a/src/lib/export-data.ts
++++ b/src/lib/export-data.ts
+@@ -24,7 +24,7 @@ const TABLE_ORDER = [
+ // A exportação usa a RPC export_user_data_snapshot: uma única chamada, uma
+ // única transação, uma fotografia consistente do banco (sem mistura de
+ // instantes por edições concorrentes). Não existe fallback para a leitura
+-// paginada anterior — várias requisições não garantem o mesmo instante, e um
++// paginada anterior: várias requisições não garantem o mesmo instante, e um
+ // arquivo assim não pode ser rotulado de snapshot. Se a RPC falhar, nenhum
+ // arquivo é gerado (fail closed).
+ export async function buildUserDataExport(
+diff --git a/src/lib/maintenance.test.ts b/src/lib/maintenance.test.ts
+index f6caaa4..97307c4 100644
+--- a/src/lib/maintenance.test.ts
++++ b/src/lib/maintenance.test.ts
+@@ -76,7 +76,7 @@ const porKm = (currentMileage: number) =>
+ const porTempo = (lastDoneDate: string) =>
+   computeItem(item({ last_done_date: lastDoneDate, interval_months: 6 }), 0);
+ 
+-describe('computeItem — sem dados suficientes', () => {
++describe('computeItem: sem dados suficientes', () => {
+   it('retorna sem_info quando não há nenhum registro', () => {
+     const c = computeItem(item(), 50000);
+     expect(c.status).toBe('sem_info');
+@@ -93,7 +93,7 @@ describe('computeItem — sem dados suficientes', () => {
+   });
+ });
+ 
+-describe('computeItem — previsão por quilometragem', () => {
++describe('computeItem: previsão por quilometragem', () => {
+   it('em_dia quando ainda falta mais de 10% do intervalo', () => {
+     const c = porKm(45000);
+     expect(c.status).toBe('em_dia');
+@@ -136,7 +136,7 @@ describe('computeItem — previsão por quilometragem', () => {
+   });
+ });
+ 
+-describe('computeItem — previsão por tempo', () => {
++describe('computeItem: previsão por tempo', () => {
+   beforeEach(congelarRelogio);
+   afterEach(() => {
+     vi.restoreAllMocks();
+@@ -192,7 +192,7 @@ describe('computeItem — previsão por tempo', () => {
+   });
+ });
+ 
+-describe('computeItem — combinação de km e tempo', () => {
++describe('computeItem: combinação de km e tempo', () => {
+   beforeEach(congelarRelogio);
+   afterEach(() => {
+     vi.restoreAllMocks();
+@@ -231,7 +231,7 @@ describe('computeItem — combinação de km e tempo', () => {
+   });
+ });
+ 
+-describe('computeItem — urgência e origem', () => {
++describe('computeItem: urgência e origem', () => {
+   it('ordena atrasado antes de atencao, e atencao antes de em_dia', () => {
+     const urgencias = [porKm(51000), porKm(49500), porKm(45000)].map((c) => c.urgency);
+     expect(urgencias[0]).toBeLessThan(urgencias[1]);
+diff --git a/src/lib/maintenance.ts b/src/lib/maintenance.ts
+index 9d608ed..ff0ebfd 100644
+--- a/src/lib/maintenance.ts
++++ b/src/lib/maintenance.ts
+@@ -64,7 +64,7 @@ export function computeItem(
+     // Com getMonth/setMonth, que são locais, o cálculo passava por um fuso
+     // diferente no meio do caminho: em UTC-3, '2025-12-01' + 6 meses dava
+     // 31/05 em vez de 01/06. Isso fazia a mesma manutenção vencer em datas
+-    // diferentes conforme o fuso do dispositivo — e divergir entre o servidor,
++    // diferentes conforme o fuso do dispositivo, e divergir entre o servidor,
+     // que roda em UTC, e o navegador do usuário.
+     due.setUTCMonth(due.getUTCMonth() + (item.interval_months as number));
+     dueDate = due.toISOString().slice(0, 10);
+@@ -74,7 +74,7 @@ export function computeItem(
+ 
+   // Combina as duas previsões pelo pior caso.
+   // A comparação é com null, não com valor falso: faltar exatamente 0 km, ou
+-  // vencer hoje, é informação — e antes caía em 'sem_info' junto com a ausência
++  // vencer hoje, é informação, e antes caía em 'sem_info' junto com a ausência
+   // de dados, fazendo o item sumir do alerta no dia em que ele vence.
+   if (kmDistance === null && daysLeft === null) {
+     status = 'sem_info';
+@@ -163,7 +163,7 @@ export function estimateMonthlyKm(records: MileageRecord[], currentMileage: numb
+   return kmDiff / months;
+ }
+ 
+-// AutoCiclo Score — representa apenas o nível de acompanhamento das manutenções
++// AutoCiclo Score: representa apenas o nível de acompanhamento das manutenções
+ // registradas no sistema. NÃO é diagnóstico mecânico.
+ export function computeScore(items: ItemComputed[]): { score: number; label: string; tone: 'green' | 'amber' | 'red' } {
+   if (items.length === 0) return { score: 100, label: 'Aguardando registros', tone: 'green' };
+diff --git a/src/proxy.test.ts b/src/proxy.test.ts
+index 9d12f25..54f383f 100644
+--- a/src/proxy.test.ts
++++ b/src/proxy.test.ts
+@@ -5,7 +5,7 @@ import { NextRequest } from 'next/server';
+  * Testes unitários do proxy (ex-middleware) de autenticação/sessão.
+  *
+  * O cliente Supabase é totalmente mockado via vi.mock('@supabase/ssr'),
+- * então nenhum Supabase real é necessário — seguindo o padrão do ci.yml.
++ * então nenhum Supabase real é necessário, seguindo o padrão do ci.yml.
+  */
+ 
+ const getUserMock = vi.fn();
+@@ -41,7 +41,7 @@ beforeEach(() => {
+   rpcMock.mockResolvedValue({ data: false });
+ });
+ 
+-describe('proxy / updateSession — rotas protegidas', () => {
++describe('proxy / updateSession: rotas protegidas', () => {
+   it('redireciona usuário não autenticado para /login preservando o destino', async () => {
+     getUserMock.mockResolvedValue({ data: { user: null } });
+ 
+@@ -83,7 +83,7 @@ describe('proxy / updateSession — rotas protegidas', () => {
+   });
+ });
+ 
+-describe('proxy / updateSession — rotas públicas', () => {
++describe('proxy / updateSession: rotas públicas', () => {
+   it.each(['/', '/login', '/cadastro', '/recuperar-senha', '/termos', '/privacidade'])(
+     'não redireciona usuário anônimo em %s',
+     async (path) => {
+@@ -98,7 +98,7 @@ describe('proxy / updateSession — rotas públicas', () => {
+   });
+ });
+ 
+-describe('proxy / updateSession — usuário autenticado em rotas de auth', () => {
++describe('proxy / updateSession: usuário autenticado em rotas de auth', () => {
+   it.each(['/login', '/cadastro', '/recuperar-senha'])(
+     'redireciona usuário autenticado de %s para /home',
+     async (path) => {
+@@ -112,7 +112,7 @@ describe('proxy / updateSession — usuário autenticado em rotas de auth', () =
+   );
+ });
+ 
+-describe('proxy / updateSession — export e matcher', () => {
++describe('proxy / updateSession: export e matcher', () => {
+   it('proxy() delega para updateSession()', async () => {
+     const viaProxy = await proxy(request('/historico'));
+     const viaUpdate = await updateSession(request('/historico'));
+diff --git a/supabase/migrations/00001_init_schema.sql b/supabase/migrations/00001_init_schema.sql
+index b860e5b..ac6fa58 100644
+--- a/supabase/migrations/00001_init_schema.sql
++++ b/supabase/migrations/00001_init_schema.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Prontuário digital do carro
++-- AutoCiclo: Prontuário digital do carro
+ -- Schema PostgreSQL + RLS + Storage + Seed demo
+ -- Execute este script inteiro no Supabase SQL Editor.
+ -- ============================================================================
+@@ -563,7 +563,7 @@ begin
+ end;
+ $$;
+ 
+--- Aviso visual (apenas console/cópia não é possível) — lembre no guia.
++-- Aviso visual (apenas console/cópia não é possível): lembre no guia.
+ -- Para gerar os dados demo, execute após este script:
+ --   select public.generate_demo_data();
+ -- E entre com: demo@autociclo.app / Demo#1234
+diff --git a/supabase/migrations/00002_roles.sql b/supabase/migrations/00002_roles.sql
+index f356808..0cb0e83 100644
+--- a/supabase/migrations/00002_roles.sql
++++ b/supabase/migrations/00002_roles.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Papéis de acesso (cliente / admin)
++-- AutoCiclo: Papéis de acesso (cliente / admin)
+ -- Cria tabela de papéis, função is_admin() e autorização admin nas policies.
+ -- ============================================================================
+ 
+diff --git a/supabase/migrations/00003_support.sql b/supabase/migrations/00003_support.sql
+index 9498abf..94c762e 100644
+--- a/supabase/migrations/00003_support.sql
++++ b/supabase/migrations/00003_support.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Suporte (chamados de usuários)
++-- AutoCiclo: Suporte (chamados de usuários)
+ -- ============================================================================
+ 
+ create table if not exists public.support_tickets (
+diff --git a/supabase/migrations/00004_security_hardening.sql b/supabase/migrations/00004_security_hardening.sql
+index 84859d1..af0240a 100644
+--- a/supabase/migrations/00004_security_hardening.sql
++++ b/supabase/migrations/00004_security_hardening.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Endurecimento de segurança (auditoria)
++-- AutoCiclo: Endurecimento de segurança (auditoria)
+ -- Remove policy que permitia qualquer usuário autenticado inserir no
+ -- catálogo global de manutenções. O catálogo é dado de referência (seed) e
+ -- nenhum fluxo da aplicação insere nele.
+diff --git a/supabase/migrations/00005_account_deletion.sql b/supabase/migrations/00005_account_deletion.sql
+index 2f0f5b0..032c905 100644
+--- a/supabase/migrations/00005_account_deletion.sql
++++ b/supabase/migrations/00005_account_deletion.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Exclusão de conta com limpeza de arquivos no Storage
++-- AutoCiclo: Exclusão de conta com limpeza de arquivos no Storage
+ -- ============================================================================
+ 
+ -- Lista os caminhos dos arquivos do usuário autenticado no bucket privado.
+diff --git a/supabase/migrations/00006_remove_demo_seed.sql b/supabase/migrations/00006_remove_demo_seed.sql
+index 1b1e3b8..8e0822a 100644
+--- a/supabase/migrations/00006_remove_demo_seed.sql
++++ b/supabase/migrations/00006_remove_demo_seed.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Remove seed de dados demo
++-- AutoCiclo: Remove seed de dados demo
+ -- A função generate_demo_data criava um usuário com senha conhecida e era
+ -- executável por PUBLIC (poderia ser chamada por usuário anônimo via RPC).
+ -- O catálogo e o schema continuam reproduzidos pelas migrations anteriores.
+diff --git a/supabase/migrations/00007_maintenance_plan.sql b/supabase/migrations/00007_maintenance_plan.sql
+index d61f2d6..901e489 100644
+--- a/supabase/migrations/00007_maintenance_plan.sql
++++ b/supabase/migrations/00007_maintenance_plan.sql
+@@ -1,5 +1,5 @@
+ -- ============================================================================
+--- AutoCiclo — Plano de manutenção: origem das recomendações, uso do veículo
++-- AutoCiclo: Plano de manutenção: origem das recomendações, uso do veículo
+ -- e estruturas para recomendações específicas por fabricante/modelo.
+ -- ============================================================================
+ 
+diff --git a/supabase/migrations/00008_must_change_password.sql b/supabase/migrations/00008_must_change_password.sql
+index b9546e0..899cb5c 100644
+--- a/supabase/migrations/00008_must_change_password.sql
++++ b/supabase/migrations/00008_must_change_password.sql
+@@ -1,10 +1,10 @@
+ -- ============================================================================
+--- AutoCiclo — Troca obrigatória de senha no primeiro acesso administrativo
++-- AutoCiclo: Troca obrigatória de senha no primeiro acesso administrativo
+ -- ----------------------------------------------------------------------------
+ -- A flag mora em user_roles (que NÃO tem policy de insert/update/delete para
+ -- usuários: ninguém limpa a própria flag). is_admin() passa a exigir a flag
+ -- desligada, então com a troca pendente TODAS as policies/RPCs admin negam no
+--- banco — inclusive um token válido chamando a API diretamente. O middleware
++-- banco, inclusive um token válido chamando a API diretamente. O middleware
+ -- do app só reflete esse estado na UI (redirect), não é ele quem protege.
+ --
+ -- Ordem de provisionamento obrigatória (a trigger limpa a flag em QUALQUER
