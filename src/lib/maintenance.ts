@@ -64,7 +64,7 @@ export function computeItem(
     // Com getMonth/setMonth, que são locais, o cálculo passava por um fuso
     // diferente no meio do caminho: em UTC-3, '2025-12-01' + 6 meses dava
     // 31/05 em vez de 01/06. Isso fazia a mesma manutenção vencer em datas
-    // diferentes conforme o fuso do dispositivo — e divergir entre o servidor,
+    // diferentes conforme o fuso do dispositivo, e divergir entre o servidor,
     // que roda em UTC, e o navegador do usuário.
     due.setUTCMonth(due.getUTCMonth() + (item.interval_months as number));
     dueDate = due.toISOString().slice(0, 10);
@@ -74,7 +74,7 @@ export function computeItem(
 
   // Combina as duas previsões pelo pior caso.
   // A comparação é com null, não com valor falso: faltar exatamente 0 km, ou
-  // vencer hoje, é informação — e antes caía em 'sem_info' junto com a ausência
+  // vencer hoje, é informação, e antes caía em 'sem_info' junto com a ausência
   // de dados, fazendo o item sumir do alerta no dia em que ele vence.
   if (kmDistance === null && daysLeft === null) {
     status = 'sem_info';
@@ -163,7 +163,7 @@ export function estimateMonthlyKm(records: MileageRecord[], currentMileage: numb
   return kmDiff / months;
 }
 
-// AutoCiclo Score — representa apenas o nível de acompanhamento das manutenções
+// AutoCiclo Score: representa apenas o nível de acompanhamento das manutenções
 // registradas no sistema. NÃO é diagnóstico mecânico.
 export function computeScore(items: ItemComputed[]): { score: number; label: string; tone: 'green' | 'amber' | 'red' } {
   if (items.length === 0) return { score: 100, label: 'Aguardando registros', tone: 'green' };

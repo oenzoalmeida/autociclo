@@ -8,7 +8,7 @@ com stubs mínimos dos schemas auth/storage do Supabase e prova:
    item filho DEPOIS (transações separadas). Nessa ordem, qualquer leitura de
    snapshot único que contenha o filho contém necessariamente o pai (o pai
    commitou antes); logo "filho sem pai" é um estado impossível em qualquer
-   snapshot coerente — e é exatamente a violação que READ COMMITTED permite
+   snapshot coerente, e é exatamente a violação que READ COMMITTED permite
    entre comandos distintos (cada comando tem seu snapshot). A função real em
    UM comando SQL retornou 0 violações; a variante de controle com VÁRIOS
    comandos exibiu a violação. O teste cobre inserções concorrentes no par
@@ -202,7 +202,7 @@ def main():
     t.start()
     # Invariante verificado: todo item retornado tem o registro pai no mesmo
     # resultado. Com o escritor commitando pai->filho, esse é o único estado
-    # impossível num snapshot único — logo 0 violações é a prova, e as
+    # impossível num snapshot único, logo 0 violações é a prova, e as
     # violações do controle provam que a janela multi-comando existe.
     snap_viol = multi_viol = 0
     rounds = 200

@@ -33,7 +33,7 @@ export interface RegisterMaintenanceResult {
   shadowFailed?: boolean;
 }
 
-// Descrição determinística, idêntica à da função SQL — usada no caminho
+// Descrição determinística, idêntica à da função SQL, usada no caminho
 // legado (schema antigo, sem a função), em que o app grava a sombra em uma
 // segunda escrita, como sempre fez.
 export function shadowDescription(note: string | null, workshop: string | null): string {
@@ -94,7 +94,7 @@ export async function registerMaintenance(
       mileage: input.mileage,
     });
     // Se a sombra falhar, o registro fica visível na seção de manutenções
-    // sem vínculo (mesmo modo de falha que já existia) — não some, não dobra.
+    // sem vínculo (mesmo modo de falha que já existia): não some, não dobra.
     // O chamador é avisado para orientar o usuário a não cadastrar de novo.
     if (eErr) return { recordId: record.id, error: false, shadowFailed: true };
   }

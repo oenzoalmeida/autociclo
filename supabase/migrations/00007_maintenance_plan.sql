@@ -1,5 +1,5 @@
 -- ============================================================================
--- AutoCiclo — Plano de manutenção: origem das recomendações, uso do veículo
+-- AutoCiclo: Plano de manutenção: origem das recomendações, uso do veículo
 -- e estruturas para recomendações específicas por fabricante/modelo.
 -- ============================================================================
 

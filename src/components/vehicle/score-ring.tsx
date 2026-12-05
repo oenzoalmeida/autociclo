@@ -65,7 +65,7 @@ export function ScoreCard({ score }: { score: ReturnType<typeof computeScore> })
       <ScoreRing score={score.score} tone={score.tone} />
       <p className="text-sm text-muted-foreground">{msg}</p>
       <p className="text-xs text-muted-foreground">
-        Representa o acompanhamento das manutenções registradas — não é um diagnóstico mecânico.
+        Representa o acompanhamento das manutenções registradas; não é um diagnóstico mecânico.
       </p>
     </div>
   );

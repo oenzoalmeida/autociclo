@@ -1,5 +1,5 @@
 -- ============================================================================
--- AutoCiclo — Prontuário digital do carro
+-- AutoCiclo: Prontuário digital do carro
 -- Schema PostgreSQL + RLS + Storage + Seed demo
 -- Execute este script inteiro no Supabase SQL Editor.
 -- ============================================================================
@@ -563,7 +563,7 @@ begin
 end;
 $$;
 
--- Aviso visual (apenas console/cópia não é possível) — lembre no guia.
+-- Aviso visual (apenas console/cópia não é possível): lembre no guia.
 -- Para gerar os dados demo, execute após este script:
 --   select public.generate_demo_data();
 -- E entre com: demo@autociclo.app / Demo#1234

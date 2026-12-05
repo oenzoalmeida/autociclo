@@ -103,7 +103,7 @@ export default function HistoryPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-extrabold">Histórico e busca</h1>
       <p className="text-sm text-muted-foreground">
-        Pesquise por serviço, oficina, ano, documento ou item — ex.: &quot;óleo&quot;, &quot;pastilha&quot;, &quot;Auto Center&quot;, &quot;2025&quot;.
+        Pesquise por serviço, oficina, ano, documento ou item, ex.: &quot;óleo&quot;, &quot;pastilha&quot;, &quot;Auto Center&quot;, &quot;2025&quot;.
       </p>
 
       <input

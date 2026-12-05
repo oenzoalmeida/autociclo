@@ -1,7 +1,7 @@
 import { LogoHorizontal } from '@/components/brand/logo';
 
 export const metadata = {
-  title: 'Política de Privacidade — AutoCiclo',
+  title: 'Política de Privacidade | AutoCiclo',
 };
 
 export default function PrivacyPage() {
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           A <strong>AutoCiclo</strong> respeita sua privacidade. Esta Política descreve como
           coletamos, usamos, armazenamos e protegemos os dados fornecidos ao usar nosso
           serviço de prontuário digital de veículos, em conformidade com a Lei Geral de
-          Proteção de Dados — LGPD (Lei nº 13.709/2018).
+          Proteção de Dados (LGPD, Lei nº 13.709/2018).
         </p>
 
         <h2 className="text-lg font-bold text-foreground">1. Dados tratados</h2>
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
           Os dados são usados exclusivamente para fornecer o prontuário digital do seu
           veículo, calcular estimativas de manutenção, gerar alertas internos e permitir a
           exportação dos seus dados. A base legal é a <strong>execução de contrato</strong>
-          {' '}(art. 7º, V, LGPD — criação e manutenção da conta). Nome, e-mail e senha são
+          {' '}(art. 7º, V, LGPD: criação e manutenção da conta). Nome, e-mail e senha são
           obrigatórios para a conta; os demais dados são opcionais e fornecidos por sua
           escolha.
         </p>

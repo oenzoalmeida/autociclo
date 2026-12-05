@@ -43,7 +43,7 @@ export default function ManutencoesPage() {
       <Link href={`/garagem/${params.id}`} className="text-sm text-brand-600 dark:text-brand-400">← Voltar</Link>
       <h1 className="text-2xl font-extrabold">Plano de manutenção</h1>
       <p className="text-sm text-muted-foreground">
-        {vehicle.brand} {vehicle.model} — acompanhe os prazos de cada cuidado preventivo.
+        {vehicle.brand} {vehicle.model}: acompanhe os prazos de cada cuidado preventivo.
       </p>
       <MaintenanceSection
         vehicle={vehicle}

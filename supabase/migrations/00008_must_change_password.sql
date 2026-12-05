@@ -1,10 +1,10 @@
 -- ============================================================================
--- AutoCiclo — Troca obrigatória de senha no primeiro acesso administrativo
+-- AutoCiclo: Troca obrigatória de senha no primeiro acesso administrativo
 -- ----------------------------------------------------------------------------
 -- A flag mora em user_roles (que NÃO tem policy de insert/update/delete para
 -- usuários: ninguém limpa a própria flag). is_admin() passa a exigir a flag
 -- desligada, então com a troca pendente TODAS as policies/RPCs admin negam no
--- banco — inclusive um token válido chamando a API diretamente. O middleware
+-- banco, inclusive um token válido chamando a API diretamente. O middleware
 -- do app só reflete esse estado na UI (redirect), não é ele quem protege.
 --
 -- Ordem de provisionamento obrigatória (a trigger limpa a flag em QUALQUER

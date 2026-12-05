@@ -1,5 +1,5 @@
 -- ============================================================================
--- AutoCiclo — Exclusão de conta com limpeza de arquivos no Storage
+-- AutoCiclo: Exclusão de conta com limpeza de arquivos no Storage
 -- ============================================================================
 
 -- Lista os caminhos dos arquivos do usuário autenticado no bucket privado.

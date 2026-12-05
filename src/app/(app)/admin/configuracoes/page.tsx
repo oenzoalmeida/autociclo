@@ -47,7 +47,7 @@ function Configuracoes() {
         <h2 className="mb-2 font-bold">Sobre</h2>
         <p className="text-sm text-muted-foreground">
           A administração do AutoCiclo é feita por este painel. Papéis, políticas de acesso e configurações de banco são
-          gerenciados no Supabase. O papel de cada usuário é protegido por Row Level Security — um usuário comum não
+          gerenciados no Supabase. O papel de cada usuário é protegido por Row Level Security: um usuário comum não
           consegue promover a própria conta.
         </p>
       </div>

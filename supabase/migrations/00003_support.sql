@@ -1,5 +1,5 @@
 -- ============================================================================
--- AutoCiclo — Suporte (chamados de usuários)
+-- AutoCiclo: Suporte (chamados de usuários)
 -- ============================================================================
 
 create table if not exists public.support_tickets (

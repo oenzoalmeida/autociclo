@@ -1,7 +1,7 @@
 import { LogoHorizontal } from '@/components/brand/logo';
 
 export const metadata = {
-  title: 'Termos de Uso — AutoCiclo',
+  title: 'Termos de Uso | AutoCiclo',
 };
 
 export default function TermsPage() {
@@ -47,7 +47,7 @@ export default function TermsPage() {
         <p>
           O AutoCiclo Score e os alertas de manutenção são <strong>estimativas</strong>{' '}
           calculadas a partir dos registros inseridos por você e de intervalos de
-          referência geral — não representam diagnóstico mecânico, laudo técnico,
+          referência geral; não representam diagnóstico mecânico, laudo técnico,
           garantia ou recomendação de oficina, e <strong>não substituem as recomendações
           do fabricante ou de um profissional qualificado</strong>. Decisões de
           manutenção e reparo são de responsabilidade do proprietário.
@@ -75,7 +75,7 @@ export default function TermsPage() {
         </p>
 
         <h2 className="text-lg font-bold text-foreground">8. Cobrança</h2>
-        <p>O AutoCiclo é gratuito e não realiza qualquer cobrança.</p>
+        <p>O AutoCiclo não realiza qualquer cobrança.</p>
 
         <h2 className="text-lg font-bold text-foreground">9. Propriedade intelectual</h2>
         <p>

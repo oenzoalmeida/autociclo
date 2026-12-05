@@ -8,7 +8,7 @@ Aplicação web responsiva e instalável (PWA), desenvolvida com Next.js e TypeS
 
 **Aplicação:** https://autociclo.vercel.app
 
-> Projeto de portfólio hospedado em planos gratuitos (Vercel/Supabase): o primeiro acesso pode ser mais lento e os dados podem ser removidos a qualquer momento. O painel administrativo é de uso interno do autor. Cadastros pela página pública são criados como Cliente.
+> Projeto de portfólio hospedado em infraestrutura de recursos limitados (Vercel/Supabase): o primeiro acesso pode ser mais lento e os dados podem ser removidos a qualquer momento. O painel administrativo é de uso interno do autor. Cadastros pela página pública são criados como Cliente.
 
 ## Capturas de tela
 
@@ -154,7 +154,7 @@ MVP funcional em produção em https://autociclo.vercel.app, com deploy automát
 
 ## Limitações conhecidas
 
-Planos gratuitos (Vercel/Supabase): primeiro acesso mais lento e limites do plano.
+Recursos limitados (Vercel/Supabase): primeiro acesso mais lento e limites do plano.
 
 PWA sem modo offline: os dados exigem conexão.
 

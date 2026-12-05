@@ -24,7 +24,7 @@ const TABLE_ORDER = [
 // A exportação usa a RPC export_user_data_snapshot: uma única chamada, uma
 // única transação, uma fotografia consistente do banco (sem mistura de
 // instantes por edições concorrentes). Não existe fallback para a leitura
-// paginada anterior — várias requisições não garantem o mesmo instante, e um
+// paginada anterior: várias requisições não garantem o mesmo instante, e um
 // arquivo assim não pode ser rotulado de snapshot. Se a RPC falhar, nenhum
 // arquivo é gerado (fail closed).
 export async function buildUserDataExport(
