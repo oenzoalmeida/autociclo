@@ -53,6 +53,8 @@ export default function ForcedChangePage() {
       setLoading(false);
       return;
     }
+    // Encerra as outras sessões da conta: quem tinha a senha temporária perde o acesso.
+    await supabase.auth.signOut({ scope: 'others' });
     router.push('/home');
     router.refresh();
   };
