@@ -30,6 +30,11 @@ values
  ('98000000-0000-4000-8000-000000000025','98000000-0000-4000-8000-000000000002','98000000-0000-4000-8000-000000000001','Manutenção','Oficina',210,'2026-11-04','2026-11-04 10:30:10+00');
 
 -- An expense may not link to another vehicle's maintenance, even for the same user.
+-- The composite FK that enforces this lives in the quarantined migration
+-- (owner decision 08/12: never auto-applied; tested here in ephemeral CI only,
+-- inside this rolled-back transaction).
+\i supabase/migrations-rejected/20261106232000_link_maintenance_expenses_owner_fk.sql
+
 insert into public.vehicles(id,user_id,brand,model,year_model)
 values ('98000000-0000-4000-8000-000000000003',
         '98000000-0000-4000-8000-000000000001', 'Outro', 'Carro', 2021);
@@ -51,7 +56,7 @@ begin
   end;
 end $$;
 
-\i supabase/migrations/20261106232100_backfill_unambiguous_maintenance_expenses.sql
+\i supabase/migrations-rejected/20261106232100_backfill_unambiguous_maintenance_expenses.sql
 
 do $$
 begin
