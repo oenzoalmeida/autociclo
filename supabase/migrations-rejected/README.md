@@ -12,3 +12,8 @@ Estes arquivos ficam FORA de `supabase/migrations/` para que nenhum
 
 Os originais permanecem no histórico do Git (git mv preserva o rename).
 Aplicação de qualquer um deles exige decisão explícita do dono do projeto.
+
+Nota: o teste de regressão scripts/test_legacy_maintenance_reconciliation.sql
+continua exercitando o backfill em banco efêmero de CI (path atualizado para
+esta pasta), para que a lógica permaneça testada caso o dono decida aplicá-la
+no futuro. Isso não altera o bloqueio de execução automática.
