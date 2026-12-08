@@ -135,14 +135,14 @@ export default function LandingPage() {
             </a>
           </div>
           <Gauge />
-          <div className="ac-stats mt-14 grid w-full max-w-3xl grid-cols-3 gap-4 text-center">
+          <div className="ac-stats mt-14 grid w-full max-w-3xl grid-cols-1 gap-4 text-center min-[420px]:grid-cols-3">
             {[
-              { v: '100%', l: 'Seus dados, só seus' },
-              { v: '1 lugar', l: 'Tudo sobre o carro' },
-              { v: '0', l: 'Conhecimento exigido' },
+              { v: 'Manutenções', l: 'Histórico de revisões' },
+              { v: 'Despesas', l: 'Controle de gastos' },
+              { v: 'Documentos', l: 'Registros do veículo' },
             ].map((s) => (
               <div key={s.l} className="card p-4">
-                <div className="text-2xl font-extrabold text-brand-600 dark:text-brand-400">{s.v}</div>
+                <div className="text-lg sm:text-2xl font-extrabold text-brand-600 dark:text-brand-400">{s.v}</div>
                 <div className="mt-1 text-xs text-muted-foreground">{s.l}</div>
               </div>
             ))}
