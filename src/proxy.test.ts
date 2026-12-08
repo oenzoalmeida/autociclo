@@ -55,7 +55,7 @@ describe('proxy / updateSession: rotas protegidas', () => {
   });
 
   it('protege subrotas profundas da área autenticada (/garagem/xyz)', async () => {
-    const res = await updateSession(request('/garagem/xyz'));
+    const res = await updateSession(request('/garagem/xyz'), new Headers());
 
     expect(res.headers.get('location')).toContain('/login?next=%2Fgaragem%2Fxyz');
   });
@@ -63,7 +63,7 @@ describe('proxy / updateSession: rotas protegidas', () => {
   it('permite usuário autenticado em rota protegida e marca como noindex', async () => {
     getUserMock.mockResolvedValue({ data: { user: { id: 'u1' } } });
 
-    const res = await updateSession(request('/home'));
+    const res = await updateSession(request('/home'), new Headers());
 
     expect(res.status).toBeLessThan(300);
     expect(res.headers.get('location')).toBeNull();
@@ -74,11 +74,11 @@ describe('proxy / updateSession: rotas protegidas', () => {
     // Simula o pós-logout do app-shell: signOut limpa os cookies e a
     // verificação de sessão do proxy passa a não encontrar usuário.
     getUserMock.mockResolvedValueOnce({ data: { user: { id: 'u1' } } });
-    const autenticado = await updateSession(request('/perfil'));
+    const autenticado = await updateSession(request('/perfil'), new Headers());
     expect(autenticado.headers.get('location')).toBeNull();
 
     getUserMock.mockResolvedValue({ data: { user: null } });
-    const posLogout = await updateSession(request('/perfil'));
+    const posLogout = await updateSession(request('/perfil'), new Headers());
     expect(posLogout.headers.get('location')).toContain('/login');
   });
 });
@@ -87,13 +87,13 @@ describe('proxy / updateSession: rotas públicas', () => {
   it.each(['/', '/login', '/cadastro', '/recuperar-senha', '/termos', '/privacidade'])(
     'não redireciona usuário anônimo em %s',
     async (path) => {
-      const res = await updateSession(request(path));
+      const res = await updateSession(request(path), new Headers());
       expect(res.headers.get('location')).toBeNull();
     }
   );
 
   it('não redireciona paths de assets (contêm ponto ou _next)', async () => {
-    const res = await updateSession(request('/_next/static/chunk.abc123.js'));
+    const res = await updateSession(request('/_next/static/chunk.abc123.js'), new Headers());
     expect(res.headers.get('location')).toBeNull();
   });
 });
@@ -104,7 +104,7 @@ describe('proxy / updateSession: usuário autenticado em rotas de auth', () => {
     async (path) => {
       getUserMock.mockResolvedValue({ data: { user: { id: 'u1' } } });
 
-      const res = await updateSession(request(path));
+      const res = await updateSession(request(path), new Headers());
 
       const location = new URL(res.headers.get('location')!);
       expect(location.pathname).toBe('/home');
@@ -115,7 +115,7 @@ describe('proxy / updateSession: usuário autenticado em rotas de auth', () => {
 describe('proxy / updateSession: export e matcher', () => {
   it('proxy() delega para updateSession()', async () => {
     const viaProxy = await proxy(request('/historico'));
-    const viaUpdate = await updateSession(request('/historico'));
+    const viaUpdate = await updateSession(request('/historico'), new Headers());
     expect(viaProxy.headers.get('location')).toBe(viaUpdate.headers.get('location'));
   });
 });
