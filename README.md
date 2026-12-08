@@ -20,7 +20,7 @@ Aplicação web responsiva e instalável (PWA), desenvolvida com Next.js e TypeS
 
 O AutoCiclo acompanha a manutenção preventiva do veículo como um prontuário: múltiplos carros por conta, registro de quilometragem com histórico, manutenções com catálogo inicial de itens (óleo, filtros, freios, pneus, correias etc.) ou itens personalizados, status de cada item (Em dia, Atenção, Atrasado, Sem informações), linha do tempo, controle de gastos por categoria, alertas e relatório imprimível.
 
-O conceito de **AutoCiclo Score** (0–100) representa o nível de organização das manutenções cadastradas. O indicador não é um diagnóstico mecânico.
+O conceito de **AutoCiclo Score** (de 0 a 100) representa o nível de organização das manutenções cadastradas. O indicador não é um diagnóstico mecânico.
 
 ### Intervalos mensais no fim do mês
 
