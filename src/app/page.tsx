@@ -100,6 +100,7 @@ export default function LandingPage() {
       />
       <Header />
 
+      <main id="conteudo">
       {/* Hero */}
       <section className="ac-hero relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10">
@@ -269,6 +270,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-border py-10">
