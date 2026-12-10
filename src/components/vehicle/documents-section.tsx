@@ -1,5 +1,7 @@
 'use client';
 
+import { vehicleFileHref } from '@/lib/vehicle-files';
+
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import type { Database } from '@/lib/database.types';
@@ -93,7 +95,7 @@ export function DocumentsSection({ vehicle, onChanged }: { vehicle: Vehicle; onC
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   {d.file_url && (
-                    <a href={d.file_url} target="_blank" rel="noreferrer" className="btn-ghost px-2 py-1 text-xs" title="Baixar">⬇</a>
+                    <a href={vehicleFileHref('document', d.id)} target="_blank" rel="noreferrer" className="btn-ghost px-2 py-1 text-xs" title="Baixar" aria-label={`Baixar ${d.name}`}>⬇</a>
                   )}
                   <button onClick={() => setDelDoc(d)} aria-label="Excluir" className="rounded p-1 text-muted-foreground hover:text-red-600">🗑</button>
                 </div>
@@ -212,13 +214,12 @@ function AddDocModal({ vehicle, onClose, onSaved }: { vehicle: Vehicle; onClose:
       setSaving(false);
       return;
     }
-    const { data: pub } = supabase.storage.from('vehicle-files').getPublicUrl(path);
     const { error } = await supabase.from('vehicle_documents').insert({
       vehicle_id: vehicle.id,
       user_id: user.id,
       name,
       category,
-      file_url: pub.publicUrl,
+      file_url: path,
     });
     if (error) toast('Não foi possível salvar.', 'error');
     else toast('Documento adicionado.');

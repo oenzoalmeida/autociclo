@@ -61,8 +61,7 @@ export default function OnboardingPage() {
           .from('vehicle-files')
           .upload(path, blob, { contentType: blob.type });
         if (upErr) throw upErr;
-        const { data: pub } = supabase.storage.from('vehicle-files').getPublicUrl(path);
-        photoUrl = pub.publicUrl;
+        photoUrl = path;
       } catch {
         // foto é opcional
       }
