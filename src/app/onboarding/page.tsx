@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { createVehicleWithDefaults } from '@/lib/data/vehicles';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
+import { validateVehicleFile, VEHICLE_IMAGE_ACCEPT, VEHICLE_IMAGE_HINT } from '@/lib/vehicle-file';
 import {
   VehicleFormFields,
   emptyVehicle,
@@ -21,7 +22,12 @@ export default function OnboardingPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-  const [photo, setPhoto] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<{ file: File; preview: string } | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => { if (photo) URL.revokeObjectURL(photo.preview); };
+  }, [photo]);
 
   useEffect(() => {
     const init = async () => {
@@ -52,19 +58,24 @@ export default function OnboardingPage() {
 
     let photoUrl: string | null = null;
     if (photo) {
+      const validation = validateVehicleFile(photo.file, true);
+      if (!validation.valid) {
+        setError(validation.error);
+        setLoading(false);
+        return;
+      }
       try {
-        const res = await fetch(photo);
-        const blob = await res.blob();
-        const ext = blob.type.split('/')[1] || 'jpg';
+        const ext = validation.mimeType.split('/')[1];
         const path = `vehicles/${user.id}/${Date.now()}.${ext}`;
-        const { error: upErr } = await supabase.storage
-          .from('vehicle-files')
-          .upload(path, blob, { contentType: blob.type });
+        const bucket = supabase.storage.from('vehicle-files');
+        const { error: upErr } = await bucket.upload(path, photo.file, { contentType: validation.mimeType });
         if (upErr) throw upErr;
-        const { data: pub } = supabase.storage.from('vehicle-files').getPublicUrl(path);
+        const { data: pub } = bucket.getPublicUrl(path);
         photoUrl = pub.publicUrl;
       } catch {
-        // foto é opcional
+        setError('Não foi possível enviar a foto. Tente novamente ou volte e remova a foto para continuar.');
+        setLoading(false);
+        return;
       }
     }
 
@@ -158,7 +169,7 @@ export default function OnboardingPage() {
                 {photo ? (
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={photo} alt="Foto do veículo" className="h-20 w-20 rounded-xl object-cover" />
+                    <img src={photo.preview} alt="Foto do veículo" className="h-20 w-20 rounded-xl object-cover" />
                     <Button type="button" variant="secondary" size="sm" onClick={() => setPhoto(null)}>
                       Remover foto
                     </Button>
@@ -169,15 +180,27 @@ export default function OnboardingPage() {
                     <span className="mt-1">Adicionar foto</span>
                     <input
                       type="file"
-                      accept="image/*"
+                      accept={VEHICLE_IMAGE_ACCEPT}
                       className="hidden"
+                      aria-invalid={!!photoError}
+                      aria-describedby={photoError ? 'photo-hint photo-error' : 'photo-hint'}
                       onChange={(e) => {
-                        const f = e.target.files?.[0];
-                        if (f) setPhoto(URL.createObjectURL(f));
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const validation = validateVehicleFile(file, true);
+                        if (!validation.valid) {
+                          e.target.value = '';
+                          setPhotoError(validation.error);
+                          return;
+                        }
+                        setPhotoError(null);
+                        setPhoto({ file, preview: URL.createObjectURL(file) });
                       }}
                     />
                   </label>
                 )}
+                <p id="photo-hint" className="mt-1 text-xs text-muted-foreground">{VEHICLE_IMAGE_HINT}</p>
+                {photoError && <p id="photo-error" role="alert" className="mt-1 text-xs text-red-700 dark:text-red-300">{photoError}</p>}
               </div>
             )}
           </div>

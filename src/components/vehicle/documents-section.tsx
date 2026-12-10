@@ -9,6 +9,7 @@ import { Field, Input, Select, Textarea } from '@/components/ui/input';
 import { Modal, ConfirmDialog } from '@/components/ui/modal';
 import { EmptyState } from '@/components/ui/badge';
 import { useToast } from '@/components/ui/toast';
+import { validateVehicleFile, VEHICLE_FILE_ACCEPT, VEHICLE_FILE_HINT } from '@/lib/vehicle-file';
 
 type Vehicle = Database['public']['Tables']['vehicles']['Row'];
 type Doc = Database['public']['Tables']['vehicle_documents']['Row'];
@@ -194,37 +195,52 @@ function AddDocModal({ vehicle, onClose, onSaved }: { vehicle: Vehicle; onClose:
   const [name, setName] = useState('');
   const [category, setCategory] = useState(DOC_CATS[0]);
   const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
-    if (!name || !file) {
+    if (!name.trim() || !file) {
       toast('Informe um nome e selecione um arquivo.', 'error');
       return;
     }
-    setSaving(true);
-    const supabase = createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { toast('Sessão expirada.', 'error'); setSaving(false); return; }
-    const path = `documents/${user.id}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, '_')}`;
-    const { error: upErr } = await supabase.storage.from('vehicle-files').upload(path, file);
-    if (upErr) {
-      toast('Não foi possível enviar o arquivo.', 'error');
-      setSaving(false);
+    const validation = validateVehicleFile(file);
+    if (!validation.valid) {
+      setFileError(validation.error);
       return;
     }
-    const { data: pub } = supabase.storage.from('vehicle-files').getPublicUrl(path);
-    const { error } = await supabase.from('vehicle_documents').insert({
-      vehicle_id: vehicle.id,
-      user_id: user.id,
-      name,
-      category,
-      file_url: pub.publicUrl,
-    });
-    if (error) toast('Não foi possível salvar.', 'error');
-    else toast('Documento adicionado.');
-    setSaving(false);
-    onSaved();
-    onClose();
+    setSaving(true);
+    try {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) { toast('Sessão expirada.', 'error'); return; }
+      const path = `documents/${user.id}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, '_')}`;
+      const bucket = supabase.storage.from('vehicle-files');
+      const { error: upErr } = await bucket.upload(path, file, { contentType: validation.mimeType });
+      if (upErr) {
+        setFileError('O armazenamento não aceitou o arquivo. Confira o formato e o tamanho e tente novamente.');
+        return;
+      }
+      const { data: pub } = bucket.getPublicUrl(path);
+      const { error } = await supabase.from('vehicle_documents').insert({
+        vehicle_id: vehicle.id,
+        user_id: user.id,
+        name: name.trim(),
+        category,
+        file_url: pub.publicUrl,
+      });
+      if (error) {
+        await bucket.remove([path]);
+        toast('Não foi possível salvar o documento. Tente novamente.', 'error');
+        return;
+      }
+      toast('Documento adicionado.');
+      onSaved();
+      onClose();
+    } catch {
+      toast('Não foi possível enviar o documento. Tente novamente.', 'error');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -242,9 +258,26 @@ function AddDocModal({ vehicle, onClose, onSaved }: { vehicle: Vehicle; onClose:
           <input
             id="d-file"
             type="file"
+            accept={VEHICLE_FILE_ACCEPT}
+            disabled={saving}
+            aria-invalid={!!fileError}
+            aria-describedby={fileError ? 'd-file-hint d-file-error' : 'd-file-hint'}
             className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-muted file:px-3 file:py-2 file:text-sm file:font-medium file:text-foreground"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            onChange={(e) => {
+              const selectedFile = e.target.files?.[0] ?? null;
+              const validation = selectedFile && validateVehicleFile(selectedFile);
+              if (validation && !validation.valid) {
+                e.target.value = '';
+                setFile(null);
+                setFileError(validation.error);
+                return;
+              }
+              setFile(selectedFile);
+              setFileError(null);
+            }}
           />
+          <p id="d-file-hint" className="mt-1 text-xs text-muted-foreground">{VEHICLE_FILE_HINT}</p>
+          {fileError && <p id="d-file-error" role="alert" className="mt-1 text-xs text-red-700 dark:text-red-300">{fileError}</p>}
         </Field>
       </div>
       <div className="mt-4 flex justify-end gap-2">

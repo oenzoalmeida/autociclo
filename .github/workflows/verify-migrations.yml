@@ -8,6 +8,7 @@ on:
     paths:
       - 'supabase/**'
       - 'scripts/test_legacy_maintenance_reconciliation.sql'
+      - 'scripts/test_vehicle_file_upload_limits.sql'
       - '.github/workflows/verify-migrations.yml'
   workflow_dispatch:
 
@@ -58,6 +59,9 @@ jobs:
             echo "aplicando $f"
             psql -v ON_ERROR_STOP=1 -q -f "$f"
           done
+
+      - name: Restrições de upload não alteram visibilidade ou outras políticas
+        run: psql -v ON_ERROR_STOP=1 -f scripts/test_vehicle_file_upload_limits.sql
 
       - name: Catálogo tem as contagens esperadas
         run: |

@@ -134,6 +134,11 @@ npm test             # testes unitários (vitest)
 Cada usuário acessa e altera **exclusivamente os próprios dados** (políticas baseadas em `auth.uid()`). Contas administrativas possuem acesso de **leitura** para suporte, com placas parcialmente ocultas.
 
 O storage é **privado**. Cada usuário só acessa os próprios arquivos.
+Novos uploads no bucket `vehicle-files` têm limite de 10 MiB por arquivo e aceitam
+PDF, JPEG, PNG, WebP, HEIC e HEIF. Fotos no cadastro aceitam só os formatos de imagem.
+A migração preserva restrições mais estritas que já estiverem configuradas no bucket
+e não muda visibilidade, políticas de acesso ou arquivos existentes. A verificação
+do Storage usa o tipo MIME declarado; ela não valida o conteúdo dos bytes.
 
 Nenhuma chave de serviço (`service role key`) é exposta no frontend.
 
