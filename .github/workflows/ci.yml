@@ -46,3 +46,5 @@ jobs:
         run: node scripts/supabase-smoke.mjs
       - name: Verificar arquivos privados no Storage descartável
         run: node scripts/vehicle-files-storage-smoke.mjs
+      - name: Verificar policies de vínculo na garagem compartilhada
+        run: docker exec -i supabase_db_autociclo-ci psql -U postgres -d postgres -v ON_ERROR_STOP=1 < scripts/vehicle-ownership-policy-smoke.sql
