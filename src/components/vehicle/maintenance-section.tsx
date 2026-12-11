@@ -189,12 +189,11 @@ function RegisterMaintenanceModal({
       const path = `attachments/${user.id}/${record.id}/${Date.now()}-${f.name.replace(/[^\w.\-]/g, '_')}`;
       const { error: fErr } = await supabase.storage.from('vehicle-files').upload(path, f);
       if (!fErr) {
-        const { data: pub } = supabase.storage.from('vehicle-files').getPublicUrl(path);
         await supabase.from('attachments').insert({
           vehicle_id: vehicle.id,
           user_id: user.id,
           record_id: record.id,
-          file_url: pub.publicUrl,
+          file_url: path,
           file_name: f.name,
           category: categoryOf(f.name),
         });

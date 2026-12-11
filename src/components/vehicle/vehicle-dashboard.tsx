@@ -1,5 +1,7 @@
 'use client';
 
+import { vehicleFileHref } from '@/lib/vehicle-files';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -72,7 +74,7 @@ export default function VehicleDashboard() {
   const computed = data.items.map((it) => ({ item: it, c: computeItem(it, v.current_mileage) }));
   const score = computeScore(computed.map((x) => x.c));
   const monthlyKm = estimateMonthlyKm(data.mileage, v.current_mileage);
-  const photo = v.photo_url;
+  const photo = v.photo_url ? vehicleFileHref('photo', v.id) : null;
 
   return (
     <div className="space-y-6">
