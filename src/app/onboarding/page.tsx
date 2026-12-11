@@ -70,8 +70,7 @@ export default function OnboardingPage() {
         const bucket = supabase.storage.from('vehicle-files');
         const { error: upErr } = await bucket.upload(path, photo.file, { contentType: validation.mimeType });
         if (upErr) throw upErr;
-        const { data: pub } = bucket.getPublicUrl(path);
-        photoUrl = pub.publicUrl;
+        photoUrl = path;
       } catch {
         setError('Não foi possível enviar a foto. Tente novamente ou volte e remova a foto para continuar.');
         setLoading(false);

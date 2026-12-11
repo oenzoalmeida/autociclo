@@ -9,6 +9,7 @@ import { Field, Input, Select, Textarea } from '@/components/ui/input';
 import { Modal, ConfirmDialog } from '@/components/ui/modal';
 import { EmptyState } from '@/components/ui/badge';
 import { useToast } from '@/components/ui/toast';
+import { vehicleFileHref } from '@/lib/vehicle-files';
 import { validateVehicleFile, VEHICLE_FILE_ACCEPT, VEHICLE_FILE_HINT } from '@/lib/vehicle-file';
 
 type Vehicle = Database['public']['Tables']['vehicles']['Row'];
@@ -94,7 +95,7 @@ export function DocumentsSection({ vehicle, onChanged }: { vehicle: Vehicle; onC
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
                   {d.file_url && (
-                    <a href={d.file_url} target="_blank" rel="noreferrer" className="btn-ghost px-2 py-1 text-xs" title="Baixar">⬇</a>
+                    <a href={vehicleFileHref('document', d.id)} target="_blank" rel="noreferrer" className="btn-ghost px-2 py-1 text-xs" title="Baixar" aria-label={`Baixar ${d.name}`}>⬇</a>
                   )}
                   <button onClick={() => setDelDoc(d)} aria-label="Excluir" className="rounded p-1 text-muted-foreground hover:text-red-600">🗑</button>
                 </div>
@@ -220,13 +221,12 @@ function AddDocModal({ vehicle, onClose, onSaved }: { vehicle: Vehicle; onClose:
         setFileError('O armazenamento não aceitou o arquivo. Confira o formato e o tamanho e tente novamente.');
         return;
       }
-      const { data: pub } = bucket.getPublicUrl(path);
       const { error } = await supabase.from('vehicle_documents').insert({
         vehicle_id: vehicle.id,
         user_id: user.id,
         name: name.trim(),
         category,
-        file_url: pub.publicUrl,
+        file_url: path,
       });
       if (error) {
         await bucket.remove([path]);

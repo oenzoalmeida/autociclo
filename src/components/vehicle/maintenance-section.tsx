@@ -206,12 +206,11 @@ function RegisterMaintenanceModal({
           failedFiles++;
           continue;
         }
-        const { data: pub } = bucket.getPublicUrl(path);
         const { error: insertError } = await supabase.from('attachments').insert({
           vehicle_id: vehicle.id,
           user_id: user.id,
           record_id: record.id,
-          file_url: pub.publicUrl,
+          file_url: path,
           file_name: file.name,
           category: categoryOf(file.name),
         });

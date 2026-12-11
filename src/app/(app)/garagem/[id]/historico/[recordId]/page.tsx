@@ -1,5 +1,7 @@
 'use client';
 
+import { vehicleFileHref } from '@/lib/vehicle-files';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
@@ -100,7 +102,7 @@ export default function RecordDetailPage() {
           <h2 className="mb-2 font-bold">Anexos</h2>
           <div className="grid gap-2 sm:grid-cols-2">
             {attachments.map((a) => (
-              <a key={a.id} href={a.file_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-border p-3 text-sm hover:bg-muted">
+              <a key={a.id} href={vehicleFileHref('attachment', a.id)} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-xl border border-border p-3 text-sm hover:bg-muted">
                 <span>📎</span>
                 <span className="truncate">{a.file_name}</span>
               </a>
