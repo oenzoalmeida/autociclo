@@ -12,6 +12,7 @@ import { Field, Input, Textarea } from '@/components/ui/input';
 import { Modal, ConfirmDialog } from '@/components/ui/modal';
 import { EmptyState } from '@/components/ui/badge';
 import { useToast } from '@/components/ui/toast';
+import { validateVehicleFile, VEHICLE_FILE_ACCEPT, VEHICLE_FILE_HINT } from '@/lib/vehicle-file';
 
 type Vehicle = Database['public']['Tables']['vehicles']['Row'];
 type Item = Database['public']['Tables']['vehicle_maintenance_items']['Row'];
@@ -119,12 +120,13 @@ function RegisterMaintenanceModal({
   const [saving, setSaving] = useState(false);
   const savingRef = useRef(false);
   const [files, setFiles] = useState<File[]>([]);
+  const [fileError, setFileError] = useState<string | null>(null);
 
   const toggle = (id: string) =>
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   const handleSave = async () => {
-    if (savingRef.current) return;
+    if (savingRef.current || fileError) return;
     if (selected.length === 0) {
       toast('Selecione pelo menos um serviço realizado.', 'error');
       return;
@@ -132,6 +134,15 @@ function RegisterMaintenanceModal({
     if (!isNonNegativeOrEmptyNumber(amount) || !isNonNegativeOrEmptyNumber(km)) {
       toast('Informe valor e quilometragem válidos, sem números negativos.', 'error');
       return;
+    }
+    const prepared = [];
+    for (const file of files) {
+      const validation = validateVehicleFile(file);
+      if (!validation.valid) {
+        setFileError(`${file.name}: ${validation.error}`);
+        return;
+      }
+      prepared.push({ file, mimeType: validation.mimeType });
     }
     savingRef.current = true;
     setSaving(true);
@@ -184,19 +195,32 @@ function RegisterMaintenanceModal({
       }
     }
 
-    // Upload de anexos
-    for (const f of files) {
-      const path = `attachments/${user.id}/${record.id}/${Date.now()}-${f.name.replace(/[^\w.\-]/g, '_')}`;
-      const { error: fErr } = await supabase.storage.from('vehicle-files').upload(path, f);
-      if (!fErr) {
-        await supabase.from('attachments').insert({
+    // A manutenção já existe. Falha de anexo não deve induzir um novo cadastro.
+    let failedFiles = 0;
+    const bucket = supabase.storage.from('vehicle-files');
+    for (const { file, mimeType } of prepared) {
+      const path = `attachments/${user.id}/${record.id}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, '_')}`;
+      try {
+        const { error: uploadError } = await bucket.upload(path, file, { contentType: mimeType });
+        if (uploadError) {
+          failedFiles++;
+          continue;
+        }
+        const { error: insertError } = await supabase.from('attachments').insert({
           vehicle_id: vehicle.id,
           user_id: user.id,
           record_id: record.id,
           file_url: path,
-          file_name: f.name,
-          category: categoryOf(f.name),
+          file_name: file.name,
+          category: categoryOf(file.name),
         });
+        if (insertError) {
+          failedFiles++;
+          // Evita deixar o objeto solto quando o registro foi rejeitado.
+          try { await bucket.remove([path]); } catch { /* o contador abaixo já sinaliza a falha */ }
+        }
+      } catch {
+        failedFiles++;
       }
     }
 
@@ -211,11 +235,16 @@ function RegisterMaintenanceModal({
       metadata: { services: selected.length },
     });
 
-    const notice = shadowFailed
-      ? 'Manutenção salva, mas o gasto não foi registrado. Não cadastre a manutenção novamente. Confira a área de Gastos.'
-      : 'Manutenção registrada com sucesso.';
+    const warnings = [
+      ...(shadowFailed ? ['O gasto não foi registrado. Confira a área de Gastos.'] : []),
+      ...(failedFiles ? [`Anexos não enviados: ${failedFiles} de ${prepared.length}.`] : []),
+    ];
     setSaving(false);
-    toast(notice, shadowFailed ? 'error' : 'success');
+    if (warnings.length) {
+      toast(`Manutenção salva. ${warnings.join(' ')} Não cadastre a manutenção novamente.`, 'error');
+    } else {
+      toast('Manutenção registrada com sucesso.', 'success');
+    }
     onSaved();
     onClose();
   };
@@ -266,9 +295,36 @@ function RegisterMaintenanceModal({
             id="m-files"
             type="file"
             multiple
+            accept={VEHICLE_FILE_ACCEPT}
+            disabled={saving}
+            aria-invalid={!!fileError}
+            aria-describedby={fileError ? 'm-files-hint m-files-error' : 'm-files-hint'}
             className="block w-full text-sm text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-muted file:px-3 file:py-2 file:text-sm file:font-medium file:text-foreground"
-            onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
+            onChange={(e) => {
+              const next = Array.from(e.target.files ?? []);
+              for (const file of next) {
+                const validation = validateVehicleFile(file);
+                if (!validation.valid) {
+                  e.target.value = '';
+                  setFiles([]);
+                  setFileError(`${file.name}: ${validation.error} Selecione os anexos novamente.`);
+                  return;
+                }
+              }
+              setFiles(next);
+              setFileError(null);
+            }}
           />
+        <p id="m-files-hint" className="mt-1 text-xs text-muted-foreground">{VEHICLE_FILE_HINT}</p>
+        {fileError && (
+          <div className="mt-1">
+            <p id="m-files-error" role="alert" className="text-xs text-red-700 dark:text-red-300">{fileError}</p>
+            <Button type="button" variant="ghost" size="sm" onClick={() => {
+              setFiles([]);
+              setFileError(null);
+            }}>Continuar sem anexos</Button>
+          </div>
+        )}
         {files.length > 0 && (
           <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
             {files.map((f, i) => (
@@ -280,7 +336,7 @@ function RegisterMaintenanceModal({
       </div>
       <div className="mt-4 flex justify-end gap-2">
         <Button variant="secondary" onClick={onClose}>Cancelar</Button>
-        <Button loading={saving} onClick={handleSave}>Salvar manutenção</Button>
+        <Button loading={saving} disabled={!!fileError} onClick={handleSave}>Salvar manutenção</Button>
       </div>
     </Modal>
   );
@@ -297,7 +353,7 @@ function bufferAmount(selected: string[], items: Item[], total: number): Record<
 
 function categoryOf(name: string): string {
   const n = name.toLowerCase();
-  if (n.includes('foto') || /\.(png|jpe?g|webp|heic)$/.test(n)) return 'Fotos';
+  if (n.includes('foto') || /\.(png|jpe?g|webp|heic|heif)$/.test(n)) return 'Fotos';
   if (n.includes('nota') || /\.pdf$/.test(n)) return 'Notas fiscais';
   return 'Recibos';
 }
