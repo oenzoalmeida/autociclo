@@ -15,7 +15,7 @@ const anon = local.ANON_KEY ?? local.PUBLISHABLE_KEY;
 const adminKey = local.SERVICE_ROLE_KEY ?? local.SECRET_KEY;
 assert.ok(anon && adminKey, 'Local fixture keys were not returned');
 const app = 'http://127.0.0.1:3901';
-const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a1WQAAAAASUVORK5CYII=', 'base64');
+const image = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP438DwHwAGgAJ/EEwb4QAAAABJRU5ErkJggg==', 'base64');
 const email = 'autociclo-' + randomUUID() + '@example.com';
 const password = 'Local-fixture-!' + randomUUID();
 const admin = createClient(api, adminKey, { auth: { persistSession: false, autoRefreshToken: false } });
