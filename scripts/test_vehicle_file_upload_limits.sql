@@ -26,8 +26,8 @@ where id = 'vehicle-files';
 create temporary table storage_policies_before on commit drop as
 select * from pg_policies where schemaname = 'storage';
 
-\ir ../supabase/migrations/20261210144028_vehicle_file_upload_limits.sql
-\ir ../supabase/migrations/20261210144028_vehicle_file_upload_limits.sql
+\ir ../supabase/migrations/20261211141928_vehicle_file_upload_limits.sql
+\ir ../supabase/migrations/20261211141928_vehicle_file_upload_limits.sql
 
 do $$ begin
   if not exists (
@@ -55,7 +55,7 @@ end $$;
 
 update storage.buckets set allowed_mime_types = array['image/*']
 where id = 'vehicle-files';
-\ir ../supabase/migrations/20261210144028_vehicle_file_upload_limits.sql
+\ir ../supabase/migrations/20261211141928_vehicle_file_upload_limits.sql
 do $$ begin
   if not exists (
     select 1 from storage.buckets where id = 'vehicle-files'
